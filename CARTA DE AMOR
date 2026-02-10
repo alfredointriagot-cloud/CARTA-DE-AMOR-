@@ -6,73 +6,68 @@
 <title>Carta de Amor</title>
 
 <style>
-    body {
-        margin: 0;
-        min-height: 100vh;
-        background: linear-gradient(180deg, #ff758c, #ff7eb3);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-family: 'Segoe UI', sans-serif;
-        color: #4a2c2a;
-    }
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    color: #4a2c2a;
+}
 
-    .card {
-        width: 92%;
-        max-width: 380px;
-        background: #fffaf7;
-        border-radius: 20px;
-        padding: 25px;
-        box-shadow: 0 15px 30px rgba(0,0,0,0.2);
-        position: relative;
-        overflow: hidden;
-    }
+.card {
+    width: 92%;
+    max-width: 380px;
+    background: #fffaf7;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    position: relative;
+    overflow: hidden;
+}
 
-    .title {
-        font-size: 22px;
-        font-weight: 600;
-        text-align: center;
-        margin-bottom: 15px;
-    }
+.title {
+    font-size: 22px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 15px;
+}
 
-    .letter {
-        font-size: 16px;
-        line-height: 1.6;
-        min-height: 160px;
-        white-space: pre-line;
-    }
+.letter {
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 160px;
+    white-space: pre-line;
+}
 
-    .counter {
-        margin-top: 20px;
-        font-size: 14px;
-        text-align: center;
-        opacity: 0;
-        animation: fadeIn 2s forwards;
-    }
+.counter {
+    margin-top: 20px;
+    font-size: 14px;
+    text-align: center;
+    display: none;
+}
 
-    @keyframes fadeIn {
-        to { opacity: 1; }
-    }
+.signature {
+    margin-top: 20px;
+    text-align: right;
+    font-style: italic;
+}
 
-    .heart {
-        position: absolute;
-        color: #ff4d6d;
-        font-size: 14px;
-        animation: float 6s linear infinite;
-        opacity: 0;
-    }
+.heart {
+    position: absolute;
+    color: #ff4d6d;
+    font-size: 14px;
+    animation: float 6s linear infinite;
+    opacity: 0;
+}
 
-    @keyframes float {
-        0% { transform: translateY(0); opacity: 0; }
-        20% { opacity: 1; }
-        100% { transform: translateY(-120px); opacity: 0; }
-    }
-
-    .signature {
-        margin-top: 20px;
-        text-align: right;
-        font-style: italic;
-    }
+@keyframes float {
+    0% { transform: translateY(0); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-120px); opacity: 0; }
+}
 </style>
 </head>
 
@@ -86,70 +81,71 @@
 </div>
 
 <script>
-    const phrases = [
-        "Te amo.\n\n",
-        "Eres todo lo que quiero en mi vida.\n\n",
-        "Quiero estar el resto de mi vida contigo.\n\n",
-        "Eres lo mejor que me ha pasado.\n\n",
-        "Te extraño cada segundo que no estoy contigo."
-    ];
+const phrases = [
+    "Te amo.\n\n",
+    "Eres todo lo que quiero en mi vida.\n\n",
+    "Quiero estar el resto de mi vida contigo.\n\n",
+    "Eres lo mejor que me ha pasado.\n\n",
+    "Te extraño cada segundo que no estoy contigo."
+];
 
-    const letter = document.getElementById("letter");
-    const counter = document.getElementById("counter");
+const letter = document.getElementById("letter");
+const counter = document.getElementById("counter");
 
-    let phraseIndex = 0;
-    let charIndex = 0;
+let phraseIndex = 0;
+let charIndex = 0;
 
-    function typeLetter() {
-        if (charIndex < phrases[phraseIndex].length) {
-            letter.textContent += phrases[phraseIndex].charAt(charIndex);
-            charIndex++;
-            setTimeout(typeLetter, 50);
+function typeLetter() {
+    if (charIndex < phrases[phraseIndex].length) {
+        letter.textContent += phrases[phraseIndex].charAt(charIndex);
+        charIndex++;
+        setTimeout(typeLetter, 50);
+    } else {
+        phraseIndex++;
+        charIndex = 0;
+        if (phraseIndex < phrases.length) {
+            setTimeout(typeLetter, 600);
         } else {
-            phraseIndex++;
-            charIndex = 0;
-            if (phraseIndex < phrases.length) {
-                setTimeout(typeLetter, 600);
-            } else {
-                startCounter();
-            }
+            startCounter();
         }
     }
+}
 
-    function startCounter() {
-        updateCounter();
-        setInterval(updateCounter, 1000);
-    }
+function startCounter() {
+    counter.style.display = "block";
+    updateCounter();
+    setInterval(updateCounter, 1000);
+}
 
-    function updateCounter() {
-        const startDate = new Date("2021-01-14T00:00:00");
-        const now = new Date();
-        const diff = now - startDate;
+function updateCounter() {
+    const startDate = new Date("2021-01-14T00:00:00");
+    const now = new Date();
+    const diff = now - startDate;
 
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const minutes = Math.floor((diff / (1000 * 60)) % 60);
-        const seconds = Math.floor((diff / 1000) % 60);
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
 
-        counter.innerHTML = `
-            <strong>Mi amor por ti comenzó:</strong><br>
-            ${days} días, ${hours} horas,<br>
-            ${minutes} minutos, ${seconds} segundos
-        `;
-    }
+    counter.innerHTML = `
+        <strong>Mi amor por ti comenzó:</strong><br>
+        ${days} días, ${hours} horas,<br>
+        ${minutes} minutos, ${seconds} segundos
+    `;
+}
 
-    typeLetter();
+typeLetter();
 
-    // Corazones suaves
-    setInterval(() => {
-        const heart = document.createElement("div");
-        heart.className = "heart";
-        heart.textContent = "❤";
-        heart.style.left = Math.random() * 90 + "%";
-        heart.style.bottom = "0px";
-        document.querySelector(".card").appendChild(heart);
-        setTimeout(() => heart.remove(), 6000);
-    }, 1200);
+// corazones
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = "❤";
+    heart.style.left = Math.random() * 90 + "%";
+    heart.style.bottom = "0px";
+    document.querySelector(".card").appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 1200);
 </script>
 
 </body>
