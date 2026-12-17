@@ -3,149 +3,501 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Carta de Amor</title>
+
+<title>Para el amor de mi vida ❤️</title>
 
 <style>
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     min-height: 100vh;
-    background: linear-gradient(180deg, #ff758c, #ff7eb3);
+    min-height: 100dvh;
+    background: linear-gradient(160deg, #ff758c, #ff7eb3);
     display: flex;
     justify-content: center;
     align-items: center;
     font-family: 'Segoe UI', sans-serif;
     color: #4a2c2a;
+    padding: 25px 20px;
+    overflow-x: hidden;
 }
 
-.card {
-    width: 92%;
-    max-width: 380px;
-    background: #fffaf7;
-    border-radius: 20px;
-    padding: 25px;
-    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+[hidden] {
+    display: none !important;
+}
+
+.scene {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+}
+
+.heading {
+    color: white;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.hint {
+    color: white;
+    font-size: 17px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* SOBRE */
+
+.envelope {
     position: relative;
-    overflow: hidden;
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    height: 220px;
+    margin: 80px auto 25px;
+    border: none;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    perspective: 1000px;
+    transition: transform 0.3s;
 }
 
-.title {
-    font-size: 22px;
-    font-weight: 600;
-    text-align: center;
-    margin-bottom: 15px;
+.envelope:hover {
+    transform: scale(1.03);
 }
 
-.letter {
-    font-size: 16px;
-    line-height: 1.6;
-    min-height: 160px;
-    white-space: pre-line;
-}
-
-.counter {
-    margin-top: 20px;
-    font-size: 14px;
-    text-align: center;
-    display: none;
-}
-
-.signature {
-    margin-top: 20px;
-    text-align: right;
-    font-style: italic;
-}
-
-.heart {
+.envelope-back {
     position: absolute;
-    color: #ff4d6d;
-    font-size: 14px;
-    animation: float 6s linear infinite;
+    inset: 0;
+    background: #eaa0b4;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.flap {
+    position: absolute;
+    inset: 0;
+    background: #ee9fb5;
+    clip-path: polygon(0 0, 100% 0, 50% 62%);
+    transform-origin: top;
+    z-index: 4;
+    transition: transform 0.7s ease;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #f7c1d0;
+    clip-path: polygon(0 0, 50% 50%, 100% 0,
+                       100% 100%, 0 100%);
+    border-radius: 0 0 12px 12px;
+    z-index: 3;
+}
+
+.envelope-bottom {
+    position: absolute;
+    inset: 0;
+    background: #fbd4df;
+    clip-path: polygon(0 100%, 50% 40%, 100% 100%);
+    border-radius: 0 0 12px 12px;
+    z-index: 3;
+}
+
+.seal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 55px;
+    height: 55px;
+    background: #c93860;
+    border-radius: 50%;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    z-index: 5;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: opacity 0.3s;
+}
+
+.paper {
+    position: absolute;
+    bottom: 10px;
+    left: 7%;
+    width: 86%;
+    height: 185px;
+    padding: 22px 10px;
+    background: #fffaf7;
+    border-radius: 10px;
+    color: #b83e60;
+    font-size: 20px;
+    z-index: 2;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.8s ease;
+}
+
+/* ANIMACIÓN DE APERTURA */
+
+.opened .seal {
     opacity: 0;
 }
 
-@keyframes float {
-    0% { transform: translateY(0); opacity: 0; }
-    20% { opacity: 1; }
-    100% { transform: translateY(-120px); opacity: 0; }
+.opened .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
 }
+
+.opened .paper {
+    transform: translateY(-100px);
+    transition-delay: 0.5s;
+}
+
+/* CARTA DE AMOR */
+
+.card {
+    width: 100%;
+    max-width: 420px;
+    background: #fffaf7;
+    border-radius: 22px;
+    padding: 30px 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    text-align: left;
+    position: relative;
+    z-index: 2;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.title {
+    font-size: 25px;
+    color: #c93860;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.letter {
+    font-size: 17px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
+
+/* CONTADOR */
+
+.counter {
+    margin-top: 25px;
+    padding: 20px 10px;
+    background: #fce4ec;
+    border-radius: 15px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #b83e60;
+}
+
+.counter-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+#time {
+    font-size: 17px;
+    font-weight: bold;
+}
+
+/* FIRMA */
+
+.signature {
+    margin-top: 30px;
+    text-align: right;
+    font-style: italic;
+    color: #8b4055;
+    line-height: 1.8;
+}
+
+.name {
+    font-size: 21px;
+    font-weight: bold;
+    color: #c93860;
+}
+
+/* CORAZONES FLOTANTES */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #fff0f5;
+    pointer-events: none;
+    animation: float 7s linear forwards;
+    z-index: 1;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(30deg);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+    }
+}
+
 </style>
 </head>
 
 <body>
 
-<div class="card">
-    <div class="title">💌 Para ti</div>
+<!-- SOBRE CERRADO -->
+
+<div class="scene" id="scene">
+
+    <h1 class="heading">Tengo algo especial para ti ❤️</h1>
+
+    <button class="envelope" id="envelope"
+            type="button" aria-label="Abrir mi carta">
+
+        <span class="envelope-back"></span>
+
+        <span class="paper">
+            Para ti, mi amor ❤️
+        </span>
+
+        <span class="flap"></span>
+        <span class="envelope-front"></span>
+        <span class="envelope-bottom"></span>
+
+        <span class="seal">❤</span>
+
+    </button>
+
+    <p class="hint">Toca el corazón para abrir 💌</p>
+
+</div>
+
+<!-- CARTA ABIERTA -->
+
+<div class="card" id="card" hidden>
+
+    <div class="title">Para ti, mi amor ❤️</div>
+
     <div class="letter" id="letter"></div>
-    <div class="counter" id="counter"></div>
-    <div class="signature">Con todo mi amor ❤️</div>
+
+    <div class="counter" id="counter" hidden>
+
+        <div class="counter-title">
+            Mi amor por ti comenzó:
+        </div>
+
+        <div>14 de enero de 2021</div>
+
+        <div id="time"></div>
+
+    </div>
+
+    <div class="signature" id="signature" hidden>
+        Con todo mi amor,<br>
+        <span class="name">Luis Intriago ❤️</span>
+    </div>
+
 </div>
 
 <script>
+
+// TU MENSAJE DE AMOR
+
 const phrases = [
-    "Te amo.\n\n",
-    "Eres todo lo que quiero en mi vida.\n\n",
-    "Quiero estar el resto de mi vida contigo.\n\n",
-    "Eres lo mejor que me ha pasado.\n\n",
-    "Te extraño cada segundo que no estoy contigo."
+    "Mi amor, desde que llegaste a mi vida todo cambió.\n\n",
+
+    "No importa cuántos kilómetros nos separen, mi corazón siempre estará contigo.\n\n",
+
+    "Gracias por cada momento, cada sonrisa y cada recuerdo que hemos construido juntos.\n\n",
+
+    "Quiero seguir cumpliendo sueños a tu lado.\n\n",
+
+    "Te amo hoy, mañana y por el resto de mi vida. ❤️"
 ];
 
+const envelope = document.getElementById("envelope");
+const scene = document.getElementById("scene");
+const card = document.getElementById("card");
 const letter = document.getElementById("letter");
 const counter = document.getElementById("counter");
+const signature = document.getElementById("signature");
 
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+let opened = false;
 let phraseIndex = 0;
 let charIndex = 0;
 
+// ABRIR EL SOBRE
+
+envelope.addEventListener("click", () => {
+
+    if (opened) return;
+
+    opened = true;
+
+    envelope.classList.add("opened");
+
+    setTimeout(() => {
+
+        scene.hidden = true;
+        card.hidden = false;
+
+        if (reducedMotion) {
+            letter.textContent = phrases.join("");
+            signature.hidden = false;
+            startCounter();
+        } else {
+            typeLetter();
+            startHearts();
+        }
+
+    }, reducedMotion ? 0 : 1400);
+
+});
+
+// ESCRIBIR LA CARTA LETRA POR LETRA
+
 function typeLetter() {
-    if (charIndex < phrases[phraseIndex].length) {
-        letter.textContent += phrases[phraseIndex].charAt(charIndex);
+
+    const characters = Array.from(phrases[phraseIndex]);
+
+    if (charIndex < characters.length) {
+
+        letter.textContent += characters[charIndex];
+
         charIndex++;
-        setTimeout(typeLetter, 50);
+
+        setTimeout(typeLetter, 45);
+
     } else {
+
         phraseIndex++;
         charIndex = 0;
+
         if (phraseIndex < phrases.length) {
-            setTimeout(typeLetter, 600);
+
+            setTimeout(typeLetter, 800);
+
         } else {
+
+            signature.hidden = false;
+
             startCounter();
+
         }
+
     }
+
 }
 
+// CONTADOR DEL TIEMPO JUNTOS
+
 function startCounter() {
-    counter.style.display = "block";
+
+    counter.hidden = false;
+
     updateCounter();
+
     setInterval(updateCounter, 1000);
+
 }
 
 function updateCounter() {
+
+    // FECHA DE INICIO DE LA RELACIÓN
+
     const startDate = new Date("2021-01-14T00:00:00");
+
     const now = new Date();
-    const diff = now - startDate;
 
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((diff / (1000 * 60)) % 60);
-    const seconds = Math.floor((diff / 1000) % 60);
+    const diff = Math.max(0, now - startDate);
 
-    counter.innerHTML = `
-        <strong>Mi amor por ti comenzó:</strong><br>
-        ${days} días, ${hours} horas,<br>
-        ${minutes} minutos, ${seconds} segundos
-    `;
+    const days = Math.floor(
+        diff / (1000 * 60 * 60 * 24)
+    );
+
+    const hours = Math.floor(
+        (diff / (1000 * 60 * 60)) % 24
+    );
+
+    const minutes = Math.floor(
+        (diff / (1000 * 60)) % 60
+    );
+
+    const seconds = Math.floor(
+        (diff / 1000) % 60
+    );
+
+    document.getElementById("time").textContent =
+        `${days} días, ${hours} horas, ` +
+        `${minutes} minutos y ${seconds} segundos`;
+
 }
 
-typeLetter();
+// CORAZONES ANIMADOS
 
-// corazones
-setInterval(() => {
-    const heart = document.createElement("div");
-    heart.className = "heart";
-    heart.textContent = "❤";
-    heart.style.left = Math.random() * 90 + "%";
-    heart.style.bottom = "0px";
-    document.querySelector(".card").appendChild(heart);
-    setTimeout(() => heart.remove(), 6000);
-}, 1200);
+function startHearts() {
+
+    setInterval(() => {
+
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+
+        heart.textContent = "❤";
+
+        heart.style.left = Math.random() * 95 + "%";
+
+        heart.style.fontSize =
+            (Math.random() * 22 + 12) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 7000);
+
+    }, 500);
+
+}
+
 </script>
 
 </body>
